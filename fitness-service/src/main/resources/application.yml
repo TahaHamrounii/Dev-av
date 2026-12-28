@@ -1,0 +1,68 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: fitness-service
+  datasource:
+    url: jdbc:h2:mem:fitness_db;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  rabbitmq:
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    username: ${SPRING_RABBITMQ_USERNAME:sport_user}
+    password: ${SPRING_RABBITMQ_PASSWORD:sport_password}
+    listener:
+      simple:
+        auto-startup: ${APP_MESSAGING_ENABLED:false}
+
+app:
+  messaging:
+    enabled: ${APP_MESSAGING_ENABLED:false}
+    exchange: entrainement.events
+    queue: fitness.seance.terminee.queue
+    routing-key: seance.terminee
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/fitness_db}
+    driver-class-name: org.postgresql.Driver
+    username: ${SPRING_DATASOURCE_USERNAME:sport_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:sport_password}
+  h2:
+    console:
+      enabled: false
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: true
+
+app:
+  messaging:
+    enabled: true

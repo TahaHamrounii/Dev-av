@@ -1,0 +1,617 @@
+openapi: 3.0.3
+info:
+  title: Sport - Entrainement et Mise en Forme API
+  version: 1.0.0
+  description: |
+    Documentation OpenAPI 3.0 unifiee des microservices du sous-domaine **Entrainement et Mise en Forme**
+    (Domaine Sport - Architecture Microservices & DDD).
+
+    Importez directement ce fichier dans **Postman** (`Import -> File -> openapi.yaml`).
+    Tous les endpoints passent par l'**API Gateway** sur `http://localhost:8080`.
+servers:
+  - url: http://localhost:8080
+    description: API Gateway (Point d'entree unique - recommande)
+  - url: http://localhost:8081
+    description: Training Service (acces direct)
+  - url: http://localhost:8082
+    description: Fitness Service (acces direct)
+
+tags:
+  - name: Programmes d'Entrainement
+    description: Bounded Context Entrainement (training-service) - Gestion des programmes personnalises
+  - name: Seances d'Entrainement
+    description: Bounded Context Entrainement (training-service) - Cycle de vie des seances, exercices et charge
+  - name: Mise en Forme & Recuperation
+    description: Bounded Context Mise en Forme (fitness-service) - Profil physique, bilans, aptitude et recuperation
+
+paths:
+  /api/fitness/profils:
+    post:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Creer un profil de mise en forme
+      description: Cree le profil physique d'un athlete, calcule son IMC, son score de forme et son statut d'aptitude.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProfilRequest'
+            example:
+              athleteId: ath-001
+              nomAthlete: Youssef Ben Salem
+              poidsKg: 74.5
+              tailleCm: 180.0
+              frequenceCardiaqueRepos: 58
+              qualiteSommeil: 8
+              niveauFatigue: 3
+      responses:
+        '201':
+          description: Profil cree avec succes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilFormeResponse'
+        '400':
+          description: Donnees invalides
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Profil deja existant pour cet athlete
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Lister tous les profils de mise en forme
+      responses:
+        '200':
+          description: Liste des profils
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProfilFormeResponse'
+
+  /api/fitness/profils/{athleteId}:
+    get:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Consulter le profil complet d'un athlete
+      parameters:
+        - $ref: '#/components/parameters/AthleteIdParam'
+      responses:
+        '200':
+          description: Profil detaille avec historique des bilans et recommandations
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilFormeResponse'
+        '404':
+          description: Profil introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/fitness/profils/{athleteId}/aptitude:
+    get:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Verifier l'aptitude physique d'un athlete
+      description: Utilise en communication synchrone REST par training-service avant de planifier une seance intense.
+      parameters:
+        - $ref: '#/components/parameters/AthleteIdParam'
+      responses:
+        '200':
+          description: Statut d'aptitude courant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AptitudeResponse'
+        '404':
+          description: Profil introuvable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/fitness/profils/{athleteId}/bilans:
+    post:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Enregistrer un nouveau bilan physiologique
+      parameters:
+        - $ref: '#/components/parameters/AthleteIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnregistrerBilanRequest'
+            example:
+              poidsKg: 74.0
+              frequenceCardiaqueRepos: 64
+              qualiteSommeil: 6
+              niveauFatigue: 7
+      responses:
+        '200':
+          description: Bilan enregistre et profil reevalue
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilFormeResponse'
+        '404':
+          description: Profil introuvable
+
+  /api/fitness/profils/{athleteId}/recuperation:
+    post:
+      tags:
+        - Mise en Forme & Recuperation
+      summary: Enregistrer une periode de recuperation
+      parameters:
+        - $ref: '#/components/parameters/AthleteIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EnregistrerRecuperationRequest'
+            example:
+              joursRepos: 2
+      responses:
+        '200':
+          description: Recuperation appliquee et aptitude reevaluee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfilFormeResponse'
+        '404':
+          description: Profil introuvable
+
+  /api/training/programmes:
+    post:
+      tags:
+        - Programmes d'Entrainement
+      summary: Creer un programme d'entrainement
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProgrammeRequest'
+            example:
+              athleteId: ath-001
+              titre: Preparation Semi-Marathon Printemps
+              objectif: ENDURANCE
+              dateDebut: '2026-05-01'
+              dateFin: '2026-07-01'
+      responses:
+        '201':
+          description: Programme cree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgrammeResponse'
+        '400':
+          description: Requete invalide
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      tags:
+        - Programmes d'Entrainement
+      summary: Lister les programmes d'entrainement
+      parameters:
+        - name: athleteId
+          in: query
+          required: false
+          schema:
+            type: string
+          example: ath-001
+      responses:
+        '200':
+          description: Liste des programmes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProgrammeResponse'
+
+  /api/training/programmes/{id}:
+    get:
+      tags:
+        - Programmes d'Entrainement
+      summary: Consulter un programme par identifiant
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      responses:
+        '200':
+          description: Programme trouve
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgrammeResponse'
+        '404':
+          description: Programme introuvable
+
+  /api/training/programmes/{id}/terminer:
+    post:
+      tags:
+        - Programmes d'Entrainement
+      summary: Cloturer un programme (ACTIF -> TERMINE)
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      responses:
+        '200':
+          description: Programme termine
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProgrammeResponse'
+        '409':
+          description: Transition de statut invalide
+
+  /api/training/seances:
+    post:
+      tags:
+        - Seances d'Entrainement
+      summary: Planifier une seance d'entrainement
+      description: |
+        Consulte de maniere synchrone `fitness-service` pour verifier l'aptitude de l'athlete.
+        Refuse (HTTP 409) une seance intense (RPE >= 7, hors RECUPERATION) si l'athlete est en `SURENTRAINEMENT`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSeanceRequest'
+            example:
+              athleteId: ath-001
+              titre: Fractionne HIIT Piste
+              type: HIIT
+              datePlanifiee: '2026-05-05T18:00:00'
+              dureeMinutes: 45
+              intensiteRpe: 8
+              exercices:
+                - nom: Sprint 400m
+                  series: 6
+                  repetitions: 1
+                  poidsKg: 0
+      responses:
+        '201':
+          description: Seance planifiee avec succes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+        '409':
+          description: Planification refusee (athlete en surentrainement)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      tags:
+        - Seances d'Entrainement
+      summary: Lister les seances d'entrainement
+      parameters:
+        - name: athleteId
+          in: query
+          required: false
+          schema:
+            type: string
+          example: ath-001
+        - name: programmeId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste des seances
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SeanceResponse'
+
+  /api/training/seances/{id}:
+    get:
+      tags:
+        - Seances d'Entrainement
+      summary: Consulter une seance par identifiant
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      responses:
+        '200':
+          description: Detail de la seance
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+        '404':
+          description: Seance introuvable
+
+  /api/training/seances/{id}/exercices:
+    post:
+      tags:
+        - Seances d'Entrainement
+      summary: Ajouter un exercice a une seance
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExerciceRequest'
+            example:
+              nom: Squat Barre
+              series: 4
+              repetitions: 10
+              poidsKg: 60.0
+      responses:
+        '200':
+          description: Exercice ajoute
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+
+  /api/training/seances/{id}/demarrer:
+    post:
+      tags:
+        - Seances d'Entrainement
+      summary: Demarrer une seance (PLANIFIEE -> EN_COURS)
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      responses:
+        '200':
+          description: Seance demarree
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+
+  /api/training/seances/{id}/terminer:
+    post:
+      tags:
+        - Seances d'Entrainement
+      summary: Terminer une seance et publier SeanceTermineeEvent
+      description: |
+        Calcule la charge d'entrainement via le pattern Strategy selon le type de seance,
+        passe le statut a `TERMINEE` et publie un evenement `SeanceTermineeEvent` sur RabbitMQ
+        afin que `fitness-service` mette a jour la charge cumulee et la fatigue de l'athlete.
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TerminerSeanceRequest'
+            example:
+              dureeReelleMinutes: 50
+              intensiteReelleRpe: 9
+      responses:
+        '200':
+          description: Seance terminee et charge calculee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+
+  /api/training/seances/{id}/annuler:
+    post:
+      tags:
+        - Seances d'Entrainement
+      summary: Annuler une seance non terminee
+      parameters:
+        - $ref: '#/components/parameters/UuidParam'
+      responses:
+        '200':
+          description: Seance annulee
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SeanceResponse'
+
+components:
+  parameters:
+    AthleteIdParam:
+      name: athleteId
+      in: path
+      required: true
+      schema:
+        type: string
+      example: ath-001
+    UuidParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    CreateProfilRequest:
+      type: object
+      required: [athleteId, nomAthlete, poidsKg, tailleCm, frequenceCardiaqueRepos, qualiteSommeil, niveauFatigue]
+      properties:
+        athleteId: { type: string }
+        nomAthlete: { type: string }
+        poidsKg: { type: number, format: double, minimum: 20.1, maximum: 300 }
+        tailleCm: { type: number, format: double, minimum: 100, maximum: 250 }
+        frequenceCardiaqueRepos: { type: integer, minimum: 30, maximum: 130 }
+        qualiteSommeil: { type: integer, minimum: 1, maximum: 10 }
+        niveauFatigue: { type: integer, minimum: 1, maximum: 10 }
+
+    EnregistrerBilanRequest:
+      type: object
+      required: [poidsKg, frequenceCardiaqueRepos, qualiteSommeil, niveauFatigue]
+      properties:
+        poidsKg: { type: number, format: double }
+        frequenceCardiaqueRepos: { type: integer, minimum: 30, maximum: 130 }
+        qualiteSommeil: { type: integer, minimum: 1, maximum: 10 }
+        niveauFatigue: { type: integer, minimum: 1, maximum: 10 }
+
+    EnregistrerRecuperationRequest:
+      type: object
+      required: [joursRepos]
+      properties:
+        joursRepos: { type: integer, minimum: 1, maximum: 14 }
+
+    AptitudeResponse:
+      type: object
+      properties:
+        athleteId: { type: string }
+        statutAptitude: { type: string, enum: [APTE, REPOS_RECOMMANDE, SURENTRAINEMENT] }
+        scoreForme: { type: integer }
+        recommandation: { type: string }
+
+    ProfilFormeResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        athleteId: { type: string }
+        nomAthlete: { type: string }
+        poidsKg: { type: number }
+        tailleCm: { type: number }
+        imc: { type: number }
+        categorieImc: { type: string }
+        frequenceCardiaqueRepos: { type: integer }
+        qualiteSommeil: { type: integer }
+        niveauFatigue: { type: integer }
+        chargeCumulee: { type: number }
+        scoreForme: { type: integer }
+        statutAptitude: { type: string, enum: [APTE, REPOS_RECOMMANDE, SURENTRAINEMENT] }
+        recommandationActuelle: { type: string }
+        bilans:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              dateMesure: { type: string, format: date-time }
+              poidsKg: { type: number }
+              frequenceCardiaqueRepos: { type: integer }
+              qualiteSommeil: { type: integer }
+              niveauFatigue: { type: integer }
+              scoreForme: { type: integer }
+        recommandations:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              creeLe: { type: string, format: date-time }
+              niveauAlerte: { type: string }
+              message: { type: string }
+
+    CreateProgrammeRequest:
+      type: object
+      required: [athleteId, titre, objectif, dateDebut, dateFin]
+      properties:
+        athleteId: { type: string }
+        titre: { type: string }
+        objectif: { type: string, enum: [ENDURANCE, FORCE, PERTE_POIDS, PREPARATION_COMPETITION, REMISE_EN_FORME] }
+        dateDebut: { type: string, format: date }
+        dateFin: { type: string, format: date }
+
+    ProgrammeResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        athleteId: { type: string }
+        titre: { type: string }
+        objectif: { type: string }
+        dateDebut: { type: string, format: date }
+        dateFin: { type: string, format: date }
+        statut: { type: string, enum: [ACTIF, TERMINE, ARCHIVE] }
+
+    ExerciceRequest:
+      type: object
+      required: [nom, series, repetitions, poidsKg]
+      properties:
+        nom: { type: string }
+        series: { type: integer, minimum: 1 }
+        repetitions: { type: integer, minimum: 1 }
+        poidsKg: { type: number, minimum: 0 }
+
+    CreateSeanceRequest:
+      type: object
+      required: [athleteId, titre, type, datePlanifiee, dureeMinutes, intensiteRpe]
+      properties:
+        athleteId: { type: string }
+        programmeId: { type: string, format: uuid, nullable: true }
+        titre: { type: string }
+        type: { type: string, enum: [CARDIO, MUSCULATION, HIIT, TECHNIQUE, RECUPERATION] }
+        datePlanifiee: { type: string, format: date-time }
+        dureeMinutes: { type: integer, minimum: 1, maximum: 480 }
+        intensiteRpe: { type: integer, minimum: 1, maximum: 10 }
+        exercices:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExerciceRequest'
+
+    TerminerSeanceRequest:
+      type: object
+      properties:
+        dureeReelleMinutes: { type: integer, minimum: 1, maximum: 480 }
+        intensiteReelleRpe: { type: integer, minimum: 1, maximum: 10 }
+
+    SeanceResponse:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        athleteId: { type: string }
+        programmeId: { type: string, format: uuid, nullable: true }
+        titre: { type: string }
+        type: { type: string }
+        datePlanifiee: { type: string, format: date-time }
+        dureeMinutes: { type: integer }
+        intensiteRpe: { type: integer }
+        statut: { type: string, enum: [PLANIFIEE, EN_COURS, TERMINEE, ANNULEE] }
+        chargeCalculee:
+          type: object
+          nullable: true
+          properties:
+            score: { type: number }
+            categorie: { type: string }
+        exercices:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string, format: uuid }
+              nom: { type: string }
+              series: { type: integer }
+              repetitions: { type: integer }
+              poidsKg: { type: number }
+        aptitudeVerifiee:
+          type: object
+          nullable: true
+          properties:
+            athleteId: { type: string }
+            statut: { type: string }
+            scoreForme: { type: integer }
+            recommandation: { type: string }
+            fallback: { type: boolean }
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp: { type: string }
+        status: { type: integer }
+        error: { type: string }
+        message: { type: string }
