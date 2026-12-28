@@ -83,7 +83,9 @@ docker compose up --build
 mvn test
 ```
 
-### Postman & Swagger UI
+### Postman, Conception & Swagger UI
+- **Dossier de Conception (UML & DDD)** : [`docs/CONCEPTION.md`](docs/CONCEPTION.md) · PDF : [`docs/Dossier_Conception_Entrainement_Mise_En_Forme.pdf`](docs/Dossier_Conception_Entrainement_Mise_En_Forme.pdf)
+- **Fiche de Présentation PDF** : [`docs/Fiche_Presentation_Entrainement_Mise_En_Forme.pdf`](docs/Fiche_Presentation_Entrainement_Mise_En_Forme.pdf)
 - **OpenAPI** : Importer [`docs/openapi.yaml`](docs/openapi.yaml) dans Postman.
 - **Collection prête à l'emploi** : Importer [`docs/postman_collection.json`](docs/postman_collection.json) (7 requêtes dans l'ordre).
 - **Swagger UI** : `http://localhost:8081/swagger-ui.html` et `http://localhost:8082/swagger-ui.html`.
