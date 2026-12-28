@@ -1,5 +1,6 @@
 # 🏋️ Entraînement et Mise en Forme — Microservices DDD (Spring Boot)
 
+[![CI - Build & Tests](https://github.com/TahaHamrounii/Dev-av/actions/workflows/ci.yml/badge.svg)](https://github.com/TahaHamrounii/Dev-av/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.4.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Spring Cloud Gateway](https://img.shields.io/badge/Spring_Cloud-Gateway-6DB33F?style=for-the-badge&logo=spring&logoColor=white)
