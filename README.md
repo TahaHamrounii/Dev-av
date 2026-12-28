@@ -11,7 +11,7 @@
 
 > **Projet Développement Avancé** — Conception et réalisation d'une application microservices basée sur le **Domain-Driven Design (DDD)**, les **modèles de communication inter-services** (synchrone REST & asynchrone RabbitMQ) et les **Design Patterns**, dans le cadre du domaine **Sport (Collecte et suivi de données sportives)**.
 
-- **Auteur** : Taha Hamrouni
+- **Auteurs** : Taha Hamrouni & Mohamed Amine Jandoubi (`2ᵉ année Ingénieur Génie Logiciel G03`)
 - **Domaine** : Sport
 - **Sous-domaine** : Entraînement et Mise en Forme
 - **Bounded Contexts** :
