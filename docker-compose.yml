@@ -1,35 +1,11 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: sport-postgres
-    environment:
-      POSTGRES_USER: sport_user
-      POSTGRES_PASSWORD: sport_password
+  fitness-service:
+    build:
+      context: .
+      dockerfile: fitness-service/Dockerfile
+    container_name: fitness-service
     ports:
-      - "5432:5432"
-    volumes:
-      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/init-databases.sql:ro
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sport_user -d postgres"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  rabbitmq:
-    image: rabbitmq:3.13-management-alpine
-    container_name: sport-rabbitmq
-    environment:
-      RABBITMQ_DEFAULT_USER: sport_user
-      RABBITMQ_DEFAULT_PASS: sport_password
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    healthcheck:
-      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
+      - "8082:8082"
 
   training-service:
     build:
@@ -37,69 +13,8 @@ services:
       dockerfile: training-service/Dockerfile
     container_name: training-service
     depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
+      - fitness-service
     environment:
-      SPRING_PROFILES_ACTIVE: docker
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/training_db
-      SPRING_DATASOURCE_USERNAME: sport_user
-      SPRING_DATASOURCE_PASSWORD: sport_password
-      SPRING_RABBITMQ_HOST: rabbitmq
-      SPRING_RABBITMQ_USERNAME: sport_user
-      SPRING_RABBITMQ_PASSWORD: sport_password
       FITNESS_SERVICE_URL: http://fitness-service:8082
     ports:
       - "8081:8081"
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  fitness-service:
-    build:
-      context: .
-      dockerfile: fitness-service/Dockerfile
-    container_name: fitness-service
-    depends_on:
-      postgres:
-        condition: service_healthy
-      rabbitmq:
-        condition: service_healthy
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/fitness_db
-      SPRING_DATASOURCE_USERNAME: sport_user
-      SPRING_DATASOURCE_PASSWORD: sport_password
-      SPRING_RABBITMQ_HOST: rabbitmq
-      SPRING_RABBITMQ_USERNAME: sport_user
-      SPRING_RABBITMQ_PASSWORD: sport_password
-    ports:
-      - "8082:8082"
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
-  api-gateway:
-    build:
-      context: .
-      dockerfile: api-gateway/Dockerfile
-    container_name: api-gateway
-    depends_on:
-      training-service:
-        condition: service_healthy
-      fitness-service:
-        condition: service_healthy
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-      TRAINING_SERVICE_URL: http://training-service:8081
-      FITNESS_SERVICE_URL: http://fitness-service:8082
-    ports:
-      - "8080:8080"
-
-volumes:
-  postgres_data:

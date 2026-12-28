@@ -1,143 +1,82 @@
 {
   "info": {
-    "name": "Sport - Entrainement et Mise en Forme (Scenario Complet)",
-    "description": "Collection Postman prete a l'emploi pour tester le scenario complet : Mise en forme -> Programme -> Seance -> Fin de seance (RabbitMQ) -> Verification fatigue & recuperation.",
+    "name": "Sport - Entrainement & Mise en Forme (Simple)",
+    "description": "Scenario simple en 7 requetes pour tester les 2 microservices et leur communication REST.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:8080" },
-    { "key": "athleteId", "value": "ath-001" },
-    { "key": "programmeId", "value": "" },
-    { "key": "seanceId", "value": "" }
+    { "key": "fitnessUrl", "value": "http://localhost:8082" },
+    { "key": "trainingUrl", "value": "http://localhost:8081" },
+    { "key": "athleteId", "value": "ath-1" }
   ],
   "item": [
     {
-      "name": "1. Creer le profil de mise en forme",
+      "name": "1. Creer le profil (fitness-service)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/fitness/profils",
+        "url": "{{fitnessUrl}}/api/profils",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"nomAthlete\": \"Youssef Ben Salem\",\n  \"poidsKg\": 74.5,\n  \"tailleCm\": 180.0,\n  \"frequenceCardiaqueRepos\": 58,\n  \"qualiteSommeil\": 8,\n  \"niveauFatigue\": 3\n}"
+          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"nom\": \"Taha\",\n  \"poidsKg\": 74,\n  \"tailleCm\": 180,\n  \"fatigue\": 3\n}"
         }
       }
     },
     {
-      "name": "2. Verifier l'aptitude physique",
+      "name": "2. Planifier une seance CARDIO (training-service)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{trainingUrl}}/api/seances",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"type\": \"CARDIO\",\n  \"dureeMinutes\": 50,\n  \"intensite\": 8\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Terminer la seance #1 (calcule charge + augmente fatigue)",
+      "request": {
+        "method": "POST",
+        "url": "{{trainingUrl}}/api/seances/1/terminer"
+      }
+    },
+    {
+      "name": "4. Verifier le profil mis a jour (fatigue augmentee)",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/fitness/profils/{{athleteId}}/aptitude"
+        "url": "{{fitnessUrl}}/api/profils/{{athleteId}}"
       }
     },
     {
-      "name": "3. Creer un programme d'entrainement",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "const data = pm.response.json();",
-              "if (data.id) { pm.collectionVariables.set('programmeId', data.id); }"
-            ]
-          }
-        }
-      ],
+      "name": "5. Simuler surentrainement (+5 fatigue)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/training/programmes",
+        "url": "{{fitnessUrl}}/api/profils/{{athleteId}}/fatigue",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"titre\": \"Preparation Semi-Marathon\",\n  \"objectif\": \"ENDURANCE\",\n  \"dateDebut\": \"2026-05-01\",\n  \"dateFin\": \"2026-07-01\"\n}"
+          "raw": "{\n  \"delta\": 5\n}"
         }
       }
     },
     {
-      "name": "4. Planifier une seance HIIT (appel synchrone vers fitness-service)",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "const data = pm.response.json();",
-              "if (data.id) { pm.collectionVariables.set('seanceId', data.id); }"
-            ]
-          }
-        }
-      ],
+      "name": "6. Tester blocage seance intense (attend 409 Conflict)",
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/training/seances",
+        "url": "{{trainingUrl}}/api/seances",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"programmeId\": \"{{programmeId}}\",\n  \"titre\": \"Fractionne HIIT Piste\",\n  \"type\": \"HIIT\",\n  \"datePlanifiee\": \"2026-05-05T18:00:00\",\n  \"dureeMinutes\": 45,\n  \"intensiteRpe\": 8,\n  \"exercices\": [\n    { \"nom\": \"Sprint 400m\", \"series\": 6, \"repetitions\": 1, \"poidsKg\": 0 }\n  ]\n}"
+          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"type\": \"MUSCULATION\",\n  \"dureeMinutes\": 60,\n  \"intensite\": 9\n}"
         }
       }
     },
     {
-      "name": "5. Demarrer la seance",
+      "name": "7. Enregistrer du repos (-3 fatigue)",
       "request": {
         "method": "POST",
-        "url": "{{baseUrl}}/api/training/seances/{{seanceId}}/demarrer"
-      }
-    },
-    {
-      "name": "6. Terminer la seance (publie SeanceTermineeEvent sur RabbitMQ)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/training/seances/{{seanceId}}/terminer",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"dureeReelleMinutes\": 50,\n  \"intensiteReelleRpe\": 9\n}"
-        }
-      }
-    },
-    {
-      "name": "7. Consulter le profil mis a jour (charge cumulee + fatigue via RabbitMQ)",
-      "request": {
-        "method": "GET",
-        "url": "{{baseUrl}}/api/fitness/profils/{{athleteId}}"
-      }
-    },
-    {
-      "name": "8. Enregistrer un bilan critique (passe en SURENTRAINEMENT)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/fitness/profils/{{athleteId}}/bilans",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"poidsKg\": 74.0,\n  \"frequenceCardiaqueRepos\": 76,\n  \"qualiteSommeil\": 4,\n  \"niveauFatigue\": 9\n}"
-        }
-      }
-    },
-    {
-      "name": "9. Tester blocage seance intense (attend 409 Conflict)",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/training/seances",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"athleteId\": \"{{athleteId}}\",\n  \"titre\": \"HIIT Extreme\",\n  \"type\": \"HIIT\",\n  \"datePlanifiee\": \"2026-05-06T18:00:00\",\n  \"dureeMinutes\": 45,\n  \"intensiteRpe\": 9,\n  \"exercices\": []\n}"
-        }
-      }
-    },
-    {
-      "name": "10. Enregistrer 3 jours de recuperation",
-      "request": {
-        "method": "POST",
-        "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "url": "{{baseUrl}}/api/fitness/profils/{{athleteId}}/recuperation",
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"joursRepos\": 3\n}"
-        }
+        "url": "{{fitnessUrl}}/api/profils/{{athleteId}}/repos"
       }
     }
   ]

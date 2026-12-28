@@ -3,7 +3,6 @@ WORKDIR /app
 COPY pom.xml .
 COPY training-service/pom.xml training-service/pom.xml
 COPY fitness-service/pom.xml fitness-service/pom.xml
-COPY api-gateway/pom.xml api-gateway/pom.xml
 COPY fitness-service/src fitness-service/src
 RUN mvn -pl fitness-service -am package -DskipTests
 
