@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fiche de Présentation — Entraînement et Mise en Forme</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 12mm 14mm 12mm 14mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: #1f2937;
+      font-size: 9pt;
+      line-height: 1.34;
+      margin: 0;
+      padding: 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 2px solid #1b3a6b;
+    }
+
+    .header h1 {
+      font-size: 16pt;
+      color: #1b3a6b;
+      margin: 0 0 3px 0;
+      letter-spacing: 0.4px;
+    }
+
+    .header .subtitle {
+      font-size: 9pt;
+      color: #4b5563;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 10.8pt;
+      color: #1b3a6b;
+      border-bottom: 1.4px solid #2b6cb0;
+      padding-bottom: 2px;
+      margin: 10px 0 5px 0;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 9.5pt;
+      color: #1e3a5f;
+      margin: 7px 0 3px 0;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 5px 0;
+      text-align: justify;
+    }
+
+    ul {
+      margin: 2px 0 5px 0;
+      padding-left: 16px;
+    }
+
+    li {
+      margin-bottom: 2px;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.2pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 0.5px 3px;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 7px 0;
+      font-size: 8.5pt;
+    }
+
+    th {
+      background-color: #1b3a6b;
+      color: #ffffff;
+      text-align: left;
+      padding: 4.5px 7px;
+      font-weight: 600;
+      border: 1px solid #1b3a6b;
+    }
+
+    td {
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 4px 0 6px 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 7.9pt;
+      font-weight: 600;
+      color: #1b3a6b;
+      background: #e8f0fe;
+      border: 1px solid #bfdbfe;
+      border-radius: 4px;
+      padding: 1.5px 6px;
+    }
+
+    .callout {
+      background: #f8fafc;
+      border-left: 3.5px solid #2b6cb0;
+      padding: 6px 9px;
+      margin: 4px 0 7px 0;
+      font-size: 8.8pt;
+    }
+
+    .diagram-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 5px 8px;
+      margin: 4px 0 7px 0;
+      text-align: center;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      padding-top: 5px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="header">
+    <h1>FICHE DE PRÉSENTATION DU PROJET</h1>
+    <p class="subtitle">Développement Avancé — Conception DDD · Microservices Spring Boot · Docker · OpenAPI</p>
+  </div>
+
+  <h2>1. Intitulé du sujet</h2>
+  <div class="callout">
+    <strong>Application de collecte et suivi de données sportives — Entraînement et Mise en Forme</strong><br />
+    Conception et réalisation d'une architecture microservices basée sur le <em>Domain-Driven Design (DDD)</em> pour la gestion des programmes et séances d'entraînement, le suivi de la condition physique, l'évaluation d'aptitude et la récupération des athlètes.<br />
+    <strong>Domaine :</strong> Sport &nbsp;·&nbsp; <strong>Sous-domaine :</strong> Entraînement et Mise en Forme &nbsp;·&nbsp; <strong>Bounded Contexts :</strong> Entraînement &amp; Mise en Forme
+  </div>
+
+  <h2>2. Informations &amp; Dépôt GitHub</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Étudiant</th>
+        <th style="width: 30%;">Formation</th>
+        <th style="width: 40%;">Dépôt GitHub</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Hamrouni Taha</strong></td>
+        <td>2ᵉ année Ingénieur Génie Logiciel</td>
+        <td><a href="https://github.com/TahaHamrounii/Dev-av">https://github.com/TahaHamrounii/Dev-av</a></td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 8.9pt; color: #475569;">
+    Le dépôt contient le code source complet des 3 microservices, l'orchestration Docker Compose, le schéma PostgreSQL, les tests JUnit (domaine et intégration), la spécification OpenAPI 3.0.3 (<code>docs/openapi.yaml</code>) et la collection Postman (<code>docs/postman_collection.json</code>).
+  </p>
+
+  <h2>3. Application du Domain-Driven Design (DDD)</h2>
+
+  <h3>3.1 Décomposition en Bounded Contexts</h3>
+  <ul>
+    <li><strong>Bounded Context Entraînement (<code>training-service</code> — port 8081) :</strong> gère les programmes d'entraînement personnalisés, le cycle de vie des séances (<code>PLANIFIEE → EN_COURS → TERMINEE</code> ou <code>ANNULEE</code>), les exercices et le calcul de la charge d'entraînement. Possède sa propre base <code>training_db</code>.</li>
+    <li><strong>Bounded Context Mise en Forme (<code>fitness-service</code> — port 8082) :</strong> gère le profil physique de l'athlète (poids, taille, IMC), les bilans physiologiques (fréquence cardiaque au repos, sommeil, fatigue), l'évaluation de l'aptitude physique et les recommandations automatiques de récupération. Possède sa propre base <code>fitness_db</code>.</li>
+    <li><strong>Service d'infrastructure (<code>api-gateway</code> — port 8080) :</strong> point d'entrée unique routant les requêtes REST vers les microservices métier.</li>
+  </ul>
+
+  <h3>3.2 Langage Ubiquitaire (Ubiquitous Language)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Terme métier</th>
+        <th style="width: 18%;">Contexte</th>
+        <th>Définition dans le domaine</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ProgrammeEntrainement</strong></td>
+        <td>Entraînement</td>
+        <td>Plan structuré sur une <code>PeriodeProgramme</code> avec un <code>ObjectifEntrainement</code> (<code>ENDURANCE</code>, <code>FORCE</code>, <code>PERTE_POIDS</code>, <code>PREPARATION_COMPETITION</code>, <code>REMISE_EN_FORME</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>SeanceEntrainement</strong></td>
+        <td>Entraînement</td>
+        <td>Agrégat représentant une séance typée (<code>CARDIO</code>, <code>MUSCULATION</code>, <code>HIIT</code>, <code>TECHNIQUE</code>, <code>RECUPERATION</code>) composée d'<code>Exercice</code>s.</td>
+      </tr>
+      <tr>
+        <td><strong>ChargeEntrainement</strong></td>
+        <td>Entraînement</td>
+        <td>Score et catégorie (<code>FAIBLE</code>, <code>MODEREE</code>, <code>ELEVEE</code>, <code>TRES_ELEVEE</code>) calculés dynamiquement selon la durée, l'intensité RPE et le type de séance.</td>
+      </tr>
+      <tr>
+        <td><strong>AptitudeAthlete</strong></td>
+        <td>Entraînement (ACL)</td>
+        <td>Vue locale traduite depuis <code>fitness-service</code> permettant de bloquer une séance intense en cas de surentraînement.</td>
+      </tr>
+      <tr>
+        <td><strong>ProfilForme</strong></td>
+        <td>Mise en Forme</td>
+        <td>Agrégat regroupant <code>Morphologie</code> (IMC), <code>IndicateursPhysiologiques</code>, <code>chargeCumulee</code> et <code>EvaluationForme</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>StatutAptitude</strong></td>
+        <td>Mise en Forme</td>
+        <td>Résultat d'évaluation : <code>APTE</code>, <code>REPOS_RECOMMANDE</code> ou <code>SURENTRAINEMENT</code> (déclenche une <code>RecommandationRecuperation</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Éléments tactiques DDD</h3>
+  <ul>
+    <li><strong>Agrégats :</strong> <code>ProgrammeEntrainement</code>, <code>SeanceEntrainement</code> et <code>ProfilForme</code> protègent leurs invariants métier (transitions de statut, validation des périodes et blocage du surentraînement).</li>
+    <li><strong>Entités enfants &amp; Value Objects (<code>record</code>) :</strong> Entités <code>Exercice</code>, <code>BilanForme</code>, <code>RecommandationRecuperation</code> ; Value Objects immuables auto-validés <code>Duree</code>, <code>Intensite</code>, <code>ChargeEntrainement</code>, <code>PeriodeProgramme</code>, <code>Morphologie</code>, <code>IndicateursPhysiologiques</code>, <code>EvaluationForme</code>.</li>
+    <li><strong>Domain Events &amp; Repositories :</strong> Événement métier <code>SeanceTermineeEvent</code> ; interfaces de repositories dans <code>domain/port/out/</code> implémentées par des adaptateurs JPA dans <code>infrastructure/</code>.</li>
+  </ul>
+
+  <!-- PAGE 2 -->
+  <div class="page-break"></div>
+
+  <h2>4. Architecture Microservices &amp; Communication Inter-Services</h2>
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 235" style="width: 100%; max-height: 200px; font-family: 'Segoe UI', Arial, sans-serif;" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#1b3a6b" />
+        </marker>
+        <marker id="arrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#d97706" />
+        </marker>
+        <marker id="arrowGreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="#15803d" />
+        </marker>
+      </defs>
+
+      <!-- Client -->
+      <rect x="10" y="88" width="105" height="54" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+      <text x="62" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Client REST</text>
+      <text x="62" y="128" text-anchor="middle" font-size="9.5" fill="#475569">Postman / Swagger</text>
+
+      <!-- Gateway -->
+      <rect x="150" y="83" width="120" height="64" rx="7" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.6" />
+      <text x="210" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">API Gateway</text>
+      <text x="210" y="122" text-anchor="middle" font-size="9.5" fill="#1e40af">Spring Cloud</text>
+      <text x="210" y="136" text-anchor="middle" font-size="9" fill="#3b82f6">:8080</text>
+
+      <!-- training-service -->
+      <rect x="330" y="15" width="175" height="66" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.6" />
+      <text x="417" y="37" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">training-service</text>
+      <text x="417" y="53" text-anchor="middle" font-size="9.5" fill="#047857">BC Entraînement (:8081)</text>
+      <text x="417" y="68" text-anchor="middle" font-size="8.8" fill="#065f46">Programmes · Séances · Charge</text>
+
+      <!-- fitness-service -->
+      <rect x="330" y="152" width="175" height="66" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6" />
+      <text x="417" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">fitness-service</text>
+      <text x="417" y="190" text-anchor="middle" font-size="9.5" fill="#1d4ed8">BC Mise en Forme (:8082)</text>
+      <text x="417" y="205" text-anchor="middle" font-size="8.8" fill="#1e3a8a">Profil · IMC · Bilans · Récup.</text>
+
+      <!-- RabbitMQ -->
+      <rect x="570" y="88" width="175" height="54" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" />
+      <text x="657" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#9a3412">RabbitMQ Broker</text>
+      <text x="657" y="124" text-anchor="middle" font-size="9" fill="#c2410c">exchange: entrainement.events</text>
+      <text x="657" y="136" text-anchor="middle" font-size="8.5" fill="#c2410c">SeanceTermineeEvent</text>
+
+      <!-- DB training -->
+      <rect x="595" y="18" width="125" height="44" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+      <text x="657" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">PostgreSQL</text>
+      <text x="657" y="52" text-anchor="middle" font-size="9" fill="#475569">training_db</text>
+
+      <!-- DB fitness -->
+      <rect x="595" y="172" width="125" height="44" rx="18" fill="#f8fafc" stroke="#475569" stroke-width="1.4" />
+      <text x="657" y="192" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">PostgreSQL</text>
+      <text x="657" y="206" text-anchor="middle" font-size="9" fill="#475569">fitness_db</text>
+
+      <!-- Arrows -->
+      <line x1="115" y1="115" x2="148" y2="115" stroke="#1b3a6b" stroke-width="1.6" marker-end="url(#arrowBlue)" />
+
+      <!-- GW -> services -->
+      <path d="M270,102 L300,102 L300,48 L328,48" fill="none" stroke="#1b3a6b" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+      <text x="299" y="42" text-anchor="middle" font-size="8.2" fill="#1b3a6b">/api/training/**</text>
+
+      <path d="M270,128 L300,128 L300,185 L328,185" fill="none" stroke="#1b3a6b" stroke-width="1.5" marker-end="url(#arrowBlue)" />
+      <text x="299" y="199" text-anchor="middle" font-size="8.2" fill="#1b3a6b">/api/fitness/**</text>
+
+      <!-- Synchronous REST training -> fitness -->
+      <line x1="417" y1="81" x2="417" y2="150" stroke="#15803d" stroke-width="1.7" marker-end="url(#arrowGreen)" />
+      <rect x="339" y="99" width="156" height="32" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1" />
+      <text x="417" y="113" text-anchor="middle" font-size="8.7" font-weight="700" fill="#166534">1. Synchrone HTTP REST</text>
+      <text x="417" y="125" text-anchor="middle" font-size="8.1" fill="#15803d">GET /aptitude (ACL + Fallback)</text>
+
+      <!-- DB connections -->
+      <line x1="505" y1="40" x2="593" y2="40" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowBlue)" />
+      <line x1="505" y1="194" x2="593" y2="194" stroke="#475569" stroke-width="1.4" marker-end="url(#arrowBlue)" />
+
+      <!-- Async RabbitMQ -->
+      <path d="M505,65 L540,65 L540,105 L568,105" fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4,2" marker-end="url(#arrowOrange)" />
+      <path d="M568,125 L540,125 L540,168 L507,168" fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4,2" marker-end="url(#arrowOrange)" />
+      <text x="539" y="86" text-anchor="middle" font-size="8.2" font-weight="700" fill="#b45309">2. Asynchrone</text>
+    </svg>
+  </div>
+  <ul>
+    <li><strong>Communication Synchrone (HTTP REST) :</strong> avant de planifier une séance, <code>training-service</code> appelle <code>GET /api/fitness/profils/{athleteId}/aptitude</code> via <code>RestClient</code>. Si l'athlète est en <code>SURENTRAINEMENT</code>, toute séance intense (<code>RPE ≥ 7</code>, hors récupération) est bloquée (<code>409 Conflict</code>). Un <strong>Fallback</strong> assure la continuité si <code>fitness-service</code> est indisponible.</li>
+    <li><strong>Communication Asynchrone (Event-Driven / RabbitMQ) :</strong> à la clôture d'une séance, <code>training-service</code> publie <code>SeanceTermineeEvent</code> sur l'exchange <code>entrainement.events</code>. <code>fitness-service</code> consomme l'événement, cumule la charge, ajuste la fatigue et génère automatiquement une alerte de récupération si un seuil critique est atteint.</li>
+  </ul>
+
+  <h2>5. Design Patterns Utilisés</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">Design Pattern</th>
+        <th style="width: 30%;">Implémentation</th>
+        <th>Utilité dans le projet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Architecture Hexagonale</strong></td>
+        <td><code>domain</code> / <code>application</code> / <code>infrastructure</code> / <code>interfaces</code></td>
+        <td>Séparer les règles métier de Spring, JPA, HTTP et RabbitMQ par des ports et adaptateurs.</td>
+      </tr>
+      <tr>
+        <td><strong>Strategy</strong></td>
+        <td><code>CalculChargeStrategy</code>, <code>EvaluationFormeStrategy</code></td>
+        <td>Calculer dynamiquement la charge selon le type de séance (Cardio, Musculation, HIIT, Récupération) et évaluer la forme.</td>
+      </tr>
+      <tr>
+        <td><strong>Factory</strong></td>
+        <td><code>SeanceFactory</code></td>
+        <td>Encapsuler la création des séances et garantir la règle métier de non-surentraînement.</td>
+      </tr>
+      <tr>
+        <td><strong>Repository</strong></td>
+        <td><code>ProgrammeRepository</code>, <code>SeanceRepository</code>, <code>ProfilFormeRepository</code></td>
+        <td>Définir les contrats de persistance dans le domaine et les implémenter dans l'infrastructure.</td>
+      </tr>
+      <tr>
+        <td><strong>Anti-Corruption Layer &amp; Fallback</strong></td>
+        <td><code>FitnessAptitudeClientAdapter</code></td>
+        <td>Traduire la réponse externe en Value Object <code>AptitudeAthlete</code> et gérer les pannes réseau.</td>
+      </tr>
+      <tr>
+        <td><strong>Database per Service</strong></td>
+        <td><code>training_db</code> &amp; <code>fitness_db</code></td>
+        <td>Assurer l'autonomie complète de chaque microservice sans partage de base de données.</td>
+      </tr>
+      <tr>
+        <td><strong>API Gateway &amp; Event-Driven</strong></td>
+        <td><code>api-gateway</code> &amp; RabbitMQ</td>
+        <td>Point d'entrée unique (<code>:8080</code>) et découplage asynchrone par événements de domaine.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Technologies, Déploiement Docker &amp; Tests API</h2>
+  <div class="badge-row">
+    <span class="badge">Java 21</span>
+    <span class="badge">Spring Boot 3.4.3</span>
+    <span class="badge">Spring Cloud Gateway</span>
+    <span class="badge">Spring Data JPA</span>
+    <span class="badge">PostgreSQL 16</span>
+    <span class="badge">RabbitMQ 3.13</span>
+    <span class="badge">Docker Compose</span>
+    <span class="badge">OpenAPI 3.0.3 / Swagger UI</span>
+    <span class="badge">JUnit 5 / H2</span>
+  </div>
+  <ul>
+    <li><strong>Lancement complet Docker :</strong> <code>docker compose up --build</code> (démarre PostgreSQL, RabbitMQ sur <code>:15672</code>, <code>training-service</code> sur <code>:8081</code>, <code>fitness-service</code> sur <code>:8082</code> et <code>api-gateway</code> sur <code>:8080</code>).</li>
+    <li><strong>Tests automatisés (sans Docker, base H2) :</strong> <code>mvn test</code> — valide les règles métier DDD et les endpoints REST des 3 modules (CI GitHub Actions active).</li>
+    <li><strong>Test avec Postman / OpenAPI :</strong> importer <code>docs/openapi.yaml</code> ou exécuter le scénario complet en 10 étapes via <code>docs/postman_collection.json</code> (Swagger UI disponible sur <code>/swagger-ui.html</code> de chaque service).</li>
+  </ul>
+
+  <div class="footer-note">
+    <span>Projet Développement Avancé — Entraînement et Mise en Forme</span>
+    <span>GitHub : https://github.com/TahaHamrounii/Dev-av</span>
+  </div>
+
+</body>
+</html>
